@@ -1,10 +1,14 @@
 name: Filtry barva a velikost
 
-# Ručně (Actions -> Filtry barva a velikost -> Run workflow) + automaticky každý den ráno.
+# Ručně (Actions -> Filtry barva a velikost -> Run workflow). Denní automatický běh je zatím VYPNUTÝ (zakomentovaný
+# dole) — zapni ho až po úspěšném testu v Mergadu.
 # Náhled (dry_run=true) zapisuje JEN do output/preview/ a nesahá na ostrý výstup ani na tabulky.
 on:
   workflow_dispatch:
     inputs:
+      jen_kontrola:
+        description: "Jen předběžná kontrola souborů a pravidel (bez feedu, bez AI, nic se nezapíše) (true/false)"
+        default: "false"
       dry_run:
         description: "Náhled: nic ostrého se nezapíše, AI se nevolá (true/false)"
         default: "true"
@@ -14,8 +18,8 @@ on:
       force:
         description: "Přeskočit bezpečnostní kontroly (první ostrý běh nebo záměrná velká změna) (true/false)"
         default: "false"
-  schedule:
-    - cron: "17 4 * * *"
+  # schedule:
+  #   - cron: "17 4 * * *"
 
 permissions:
   contents: write
@@ -36,7 +40,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Předběžná kontrola souborů a pravidel
+        run: python kontrola_filtry.py
       - name: Převést barvy a velikosti pro filtry
+        if: ${{ github.event.inputs.jen_kontrola != 'true' }}
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FEED_URL: ${{ secrets.FEED_URL }}
@@ -45,6 +52,7 @@ jobs:
           FORCE: ${{ github.event.inputs.force || 'false' }}
         run: python generate_filters.py
       - name: Uložit výsledky do repozitáře
+        if: ${{ github.event.inputs.jen_kontrola != 'true' }}
         run: |
           git config user.name "seo-bot"
           git config user.email "bot@users.noreply.github.com"
