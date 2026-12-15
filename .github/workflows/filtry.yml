@@ -1,0 +1,67 @@
+name: Filtry barva a velikost
+
+# Ručně (Actions -> Filtry barva a velikost -> Run workflow) + automaticky každý den ráno.
+# Náhled (dry_run=true) zapisuje JEN do output/preview/ a nesahá na ostrý výstup ani na tabulky.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Náhled: nic ostrého se nezapíše, AI se nevolá (true/false)"
+        default: "true"
+      use_ai:
+        description: "Neznámé barvy zařadit přes AI (true/false)"
+        default: "true"
+      force:
+        description: "Přeskočit bezpečnostní kontroly (první ostrý běh nebo záměrná velká změna) (true/false)"
+        default: "false"
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: write
+
+# dva běhy najednou (ruční + plánovaný) by si předbíhaly commity
+concurrency:
+  group: filtry
+  cancel-in-progress: false
+
+jobs:
+  filtry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Převést barvy a velikosti pro filtry
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FEED_URL: ${{ secrets.FEED_URL }}
+          MODEL: "claude-haiku-5-5"
+          USE_AI: ${{ github.event.inputs.use_ai || 'true' }}
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: python generate_filters.py
+      - name: Uložit výsledky do repozitáře
+        run: |
+          git config user.name "seo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ]; then
+            files="output/preview/mergado-filtry.csv output/preview/filtry-kontrola.html"
+          else
+            files="filtry-barvy.csv filtry-velikosti.csv output/mergado-filtry.csv output/filtry-kontrola.html"
+          fi
+          for f in $files; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nic nového k uložení"
+          else
+            git commit -m "Filtry barva a velikost"
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && break
+              echo "Push se nepovedl, zkouším znovu ($i/3)"; sleep 5
+            done
+          fi
