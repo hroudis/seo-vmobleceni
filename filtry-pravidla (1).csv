@@ -1,0 +1,127 @@
+skupina;filtr;hodnota;pole;regex
+*;RUKAVY;3/4 rukáv;nazev;3/4 ruk|tříčtvrtě
+*;RUKAVY;Bez rukávů;nazev;bez rukáv|bez rukav
+*;RUKAVY;Dlouhý rukáv;nazev;dlouh[ýé]m? ruk|dlouhé rukáv|dlouhým ruk
+*;RUKAVY;Krátký rukáv;nazev;krátk[ýé]m? ruk|krátkým ruk|krátky ruk
+*;RUKAVY;Na ramínka;nazev;ramínk|raminek|ramínka
+*;RUKAVY;Carmen;nazev;carmen
+*;RUKAVY;Netopýří;nazev;netopýř
+*;RUKAVY;3/4 rukáv;param:Rukávy;3/4 ruk|tříčtvrtě
+*;RUKAVY;Bez rukávů;param:Rukávy;bez rukáv|bez rukav
+*;RUKAVY;Dlouhý rukáv;param:Rukávy;dlouh[ýé]m? ruk|dlouhé rukáv|dlouhým ruk
+*;RUKAVY;Krátký rukáv;param:Rukávy;krátk[ýé]m? ruk|krátkým ruk|krátky ruk
+*;RUKAVY;Na ramínka;param:Rukávy;ramínk|raminek|ramínka
+*;RUKAVY;Carmen;param:Rukávy;carmen
+*;RUKAVY;Netopýří;param:Rukávy;netopýř
+*;RUKAVY;Bez rukávů;kat;bez rukáv|na ramínka
+*;RUKAVY;Dlouhý rukáv;kat;dlouhý rukáv
+*;RUKAVY;Krátký rukáv;kat;krátký rukáv
+*;DELKA;Maxi;param:Délka;maxi|dlouh
+*;DELKA;Midi;param:Délka;midi|střed
+*;DELKA;Mini;param:Délka;mini|krátk
+*;DELKA;Maxi;nazev;maxi|dlouh[éá]\b
+*;DELKA;Midi;nazev;\bmidi\b|středně dlouh|střední
+*;DELKA;Mini;nazev;\bmini|minišat|krátk[éá]\b
+*;DELKA;Maxi;kat;dlouhé maxi|plesové dlouhé|šaty dlouhé|sukně dlouhá|legíny dlouhé
+*;DELKA;Midi;kat;midi
+*;DELKA;Mini;kat;plesové krátké|minišaty|šaty krátké|sukně krátká
+*;VYSTRIH;;param:Výstřih;^není$
+*;VYSTRIH;Do V;param:Výstřih;do v
+*;VYSTRIH;Kulatý (do U);param:Výstřih;do u
+*;VYSTRIH;Carmen;param:Výstřih;carmen
+*;VYSTRIH;Košilový;param:Výstřih;košil
+*;VYSTRIH;Rolák / stojáček;param:Výstřih;rolák|stojáč
+*;VYSTRIH;Na ramínka;param:Výstřih;ramínk
+*;VYSTRIH;Kapuce;param:Výstřih;kapuc
+*;VYSTRIH;Do V;nazev;výstřih(em)? (do )?v\b|véčk|výstřihem do v
+*;VYSTRIH;Carmen;nazev;carmen
+*;VYSTRIH;Rolák / stojáček;nazev;rolák|stojáč
+*;VYSTRIH;Košilový;nazev;košilov|košilový
+*;VYSTRIH;Kulatý (do U);nazev;kulat[ýé] výstřih|výstřihem do u
+saty;TYP_PRODUKTU;Společenské;nazev+param:Druh oblečení;společensk|večerní|plesov|svatební|koktejl|třpytiv|flitr|družičk
+saty;TYP_PRODUKTU;Košilové;nazev+param:Druh oblečení;košilov
+saty;TYP_PRODUKTU;Úpletové / pletené;nazev+param:Druh oblečení;úplet|upletov|pleten|svetr|teplé|zimní
+saty;TYP_PRODUKTU;Džínové;nazev+param:Druh oblečení;riflov|džínov|jeans
+saty;TYP_PRODUKTU;Letní;nazev+param:Druh oblečení;letní|plážov|šifon|lněn
+saty;TYP_PRODUKTU;Elegantní;nazev+param:Druh oblečení;elegantní|saténov|krajkov|plisov
+saty;TYP_PRODUKTU;Volnočasové;nazev+param:Druh oblečení;volnočas|sportovn|mikinov|každodenní|tričkov|bavlněn
+saty;TYP_PRODUKTU;Tuniky a košile;nazev+param:Druh oblečení;tunik|košile
+saty;TYP_PRODUKTU;Ostatní;nazev;.
+saty;STYL_NOHAVIC;Zavinovací;nazev;zavinov|psaníčk|zavazován
+saty;STYL_NOHAVIC;Pouzdrové / přiléhavé;nazev;pouzdrov|přiléhav|bodycon|obepnut|těsn
+saty;STYL_NOHAVIC;Áčkové / rozšířené;nazev;áčkov|rozšířen|balón|balon|volán|fit & flare
+saty;STYL_NOHAVIC;Volné / oversize;nazev;oversize|volné|volný|splývav|mikinov
+saty;STYL_NOHAVIC;Plisované / skládané;nazev;plisov|skládan
+sukne;TYP_PRODUKTU;Plisované / skládané;nazev;plisov|skládan
+sukne;TYP_PRODUKTU;Saténové;nazev;saténov|satenov
+sukne;TYP_PRODUKTU;Tylové;nazev;tylov|tilov
+sukne;TYP_PRODUKTU;Džínové;nazev;riflov|džínov
+sukne;TYP_PRODUKTU;Koženkové;nazev;koženk
+sukne;TYP_PRODUKTU;Manžestrové;nazev;manžestr
+sukne;TYP_PRODUKTU;Letní;nazev;letní|lněn|šifon
+sukne;TYP_PRODUKTU;Ostatní;nazev;.
+kalhoty;TYP_PRODUKTU;Legíny;nazev+param:Druh oblečení;legín|džegín|jegg
+kalhoty;TYP_PRODUKTU;Džíny;nazev+param:Druh oblečení;rifle|jeans|riflov|džín
+kalhoty;TYP_PRODUKTU;Kraťasy a šortky;nazev+param:Druh oblečení;kraťas|šortk|krátké kalhoty
+kalhoty;TYP_PRODUKTU;Tepláky;nazev+param:Druh oblečení;tepláko|tepláky|joggers|jogger
+kalhoty;TYP_PRODUKTU;Harémky a aladinky;nazev+param:Druh oblečení;harém|háremk|aladin|banana|mačkáč
+kalhoty;TYP_PRODUKTU;Koženkové;nazev+param:Druh oblečení;koženk
+kalhoty;TYP_PRODUKTU;Manžestrové;nazev+param:Druh oblečení;manžestr
+kalhoty;TYP_PRODUKTU;Elegantní a společenské;nazev+param:Druh oblečení;elegantní|společensk
+kalhoty;TYP_PRODUKTU;Letní;nazev+param:Druh oblečení;letní|lněn|mušelín
+kalhoty;TYP_PRODUKTU;Klasické kalhoty;nazev+param:Druh oblečení;kalhot|nohavic
+kalhoty;TYP_PRODUKTU;Ostatní;nazev;.
+kalhoty;STYL_NOHAVIC;Široké / volné;nazev;široké|široká|baggy|harém|háremk|aladin|oversize|culotte|palazzo|banana|mačkáč
+kalhoty;STYL_NOHAVIC;Úzké / přiléhavé;nazev;skinny|úzk|push up|jegg|džegín|legín|přiléhav
+kalhoty;STYL_NOHAVIC;Rovné;nazev;rovn|elegantní|společensk|klasik
+topy;TYP_PRODUKTU;Body;nazev+param:Druh oblečení;\bbody\b
+topy;TYP_PRODUKTU;Tílka a topy;nazev+param:Druh oblečení;tílk|tilk|croptop|crop top|\btop\b
+topy;TYP_PRODUKTU;Tuniky;nazev+param:Druh oblečení;tunik
+topy;TYP_PRODUKTU;Halenky;nazev+param:Druh oblečení;halenk|blůz
+topy;TYP_PRODUKTU;Košile;nazev+param:Druh oblečení;košil
+topy;TYP_PRODUKTU;Trička;nazev+param:Druh oblečení;trička|tričko|triko|rolák
+topy;TYP_PRODUKTU;Ostatní;nazev;.
+svetry;TYP_PRODUKTU;Cardigany;nazev+param:Druh oblečení;cardigan|kardigan|propínací
+svetry;TYP_PRODUKTU;Mikiny;nazev+param:Druh oblečení;mikin
+svetry;TYP_PRODUKTU;Roláky;nazev+param:Druh oblečení;rolák
+svetry;TYP_PRODUKTU;Pončo;nazev+param:Druh oblečení;pončo
+svetry;TYP_PRODUKTU;Svetry;nazev+param:Druh oblečení;svetr|pleten|úplet
+svetry;TYP_PRODUKTU;Ostatní;nazev;.
+bundy;TYP_PRODUKTU;Soupravy;nazev;^\s*souprav|^\s*komplet
+bundy;TYP_PRODUKTU;Vesty;nazev;^\s*vest
+bundy;TYP_PRODUKTU;Saka a blejzry;nazev+param:Druh oblečení;^\s*(sako|blejzr|saka)|sako|blejzr
+bundy;TYP_PRODUKTU;Bolerka;nazev;bolérk|bolerk
+bundy;TYP_PRODUKTU;Bundy;nazev;^\s*bunda|^\s*bundy
+bundy;TYP_PRODUKTU;Kabáty a parky;nazev;^\s*kabát|parka|kožich|kožíšek|kabátek
+bundy;TYP_PRODUKTU;Vesty;nazev;vest
+bundy;TYP_PRODUKTU;Bundy;nazev;bunda|bundy
+bundy;TYP_PRODUKTU;Ostatní;nazev;.
+bundy;ZAPINANI;Na zip;nazev+param:Výstřih;\bzip|na zip
+bundy;ZAPINANI;Na knoflíky;nazev;knoflík
+bundy;ZAPINANI;Zavazovací / s páskem;nazev;páskem|zavazov
+soupravy;TYP_PRODUKTU;Overaly;nazev+param:Druh oblečení;overal
+soupravy;TYP_PRODUKTU;Soupravy a komplety;nazev+param:Druh oblečení;souprav|komplet
+soupravy;TYP_PRODUKTU;Ostatní;nazev;.
+*;KAPUCE;S kapucí;nazev+param:Výstřih;kapuc
+*;KAPSY;S kapsami;nazev;kaps|kapes
+*;ROZPAREK;S rozparkem;nazev;rozpark
+*;ZATEPLENI;Lehké;nazev;slab[áýé]|tenk[áýé]|jarní|šusťák|lehk|letní
+*;ZATEPLENI;Zateplené;nazev;zimní|zateplen|kožíšk|kožich|beránk|flauš|tepl[ýáé]|prošív|chlupat
+kalhoty;PAS;Vysoký pas;nazev;vysok[ýéá]m? (pas|stav)|high waist
+kalhoty;PAS;S gumou v pase;nazev;gum|elastick[ýéá]m? pas|stahovací
+kalhoty;PAS;S páskem;nazev;páskem|pásek|opaskem
+*;PRIZPUSOBENI;Oversize / volné;nazev;oversize|volné|volný|volná|široké|široká|splývav|baggy
+*;PRIZPUSOBENI;Přiléhavé;nazev;přiléhav|pouzdrov|bodycon|úzk|skinny|push up|obepnut|těsn
+*;PRIZPUSOBENI;Áčkové / rozšířené;nazev;áčkov|rozšířen|fit & flare|balón
+*;VZOR;Květovaný;nazev;květ
+*;VZOR;Proužkovaný;nazev;proužk|proužek
+*;VZOR;Puntíkovaný;nazev;puntík|tečk
+*;VZOR;Kostkovaný;nazev;kostk
+*;VZOR;Zvířecí;nazev;leopard|zebr|hadí|zvířec
+*;VZOR;Třpytivý;nazev;třpyt|flitr|lurex|lesklé
+*;VZOR;Krajkový;nazev;krajk
+*;VZOR;S potiskem;nazev;potisk|vzor
+*;PRILEZITOST;Společenské;nazev+kat;společensk|večerní|plesov|koktejl|svatební|silvestr|třpytiv
+*;PRILEZITOST;Elegantní;nazev+kat;elegantní|klasik|business
+*;PRILEZITOST;Volný čas;nazev+kat;volnočas|každodenní|sportovn
+*;PRILEZITOST;Letní;nazev+kat;letní|plážov
